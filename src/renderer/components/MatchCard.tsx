@@ -17,7 +17,6 @@ export function MatchCard({ match, userPuuid }: MatchCardProps) {
   const userParticipant = match.info.participants.find((p) => p.puuid === userPuuid);
   if (!userParticipant) return null;
 
-  const userTeam = match.info.teams.find((t) => t.teamId === userParticipant.teamId);
   const isWin = userParticipant.win;
   const kda = ((userParticipant.kills + userParticipant.assists) / Math.max(userParticipant.deaths, 1)).toFixed(1);
   const cs = userParticipant.totalMinionsKilled + userParticipant.neutralMinionsKilled;
@@ -163,9 +162,6 @@ export function MatchCard({ match, userPuuid }: MatchCardProps) {
                   <Badge variant="outline" className="border-primary text-primary">
                     {isWin && userParticipant.teamId === 100 ? 'Victory' : 'Defeat'} (Blue Side)
                   </Badge>
-                  <div className="text-xs text-text-muted">
-                    {userTeam?.teamId === 100 && renderObjectives(userTeam.objectives)}
-                  </div>
                 </div>
                 <div className="space-y-1">
                   {blueTeam.map((participant) => (
@@ -184,9 +180,6 @@ export function MatchCard({ match, userPuuid }: MatchCardProps) {
                   <Badge variant="outline" className="border-error text-error">
                     {isWin && userParticipant.teamId === 200 ? 'Victory' : 'Defeat'} (Red Side)
                   </Badge>
-                  <div className="text-xs text-text-muted">
-                    {userTeam?.teamId === 200 && renderObjectives(userTeam.objectives)}
-                  </div>
                 </div>
                 <div className="space-y-1">
                   {redTeam.map((participant) => (
@@ -268,16 +261,6 @@ function ParticipantRow({ participant, isUser }: { participant: MatchParticipant
   );
 }
 
-function getGameMode(queueId: number): string {
-  const modes: Record<number, string> = {
-    420: 'Solo/Duo',
-    440: 'Flex',
-    450: 'ARAM',
-    400: 'Normal',
-  };
-  return modes[queueId] || 'Custom';
-}
-
 function getTimeAgo(timestamp: number): string {
   const seconds = Math.floor((Date.now() - timestamp) / 1000);
   const minutes = Math.floor(seconds / 60);
@@ -288,12 +271,4 @@ function getTimeAgo(timestamp: number): string {
   if (hours > 0) return `${hours}h ago`;
   if (minutes > 0) return `${minutes}m ago`;
   return 'Just now';
-}
-
-function renderObjectives(objectives: any) {
-  const items = [];
-  if (objectives.baron.kills > 0) items.push(`${objectives.baron.kills}🐲`);
-  if (objectives.dragon.kills > 0) items.push(`${objectives.dragon.kills}🐉`);
-  if (objectives.tower.kills > 0) items.push(`${objectives.tower.kills}🗼`);
-  return items.join(' ');
 }

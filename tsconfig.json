@@ -37,7 +37,8 @@
       "@/hooks/*": ["src/renderer/hooks/*"],
       "@/types/*": ["src/renderer/types/*"],
       "@/pages/*": ["src/renderer/pages/*"],
-      "@/shared/*": ["src/shared/*"]
+      "@/shared/*": ["src/shared/*"],
+      "$shared/*": ["src/shared/*"]
     },
 
     /* Additional options */
