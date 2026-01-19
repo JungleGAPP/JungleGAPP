@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npx shadcn@latest init:*)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(if [ -d \"src/components/ui\" ])",
+      "Bash(then mv \"src/components/ui\" \"src/renderer/components/ui\")",
+      "Bash(fi)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout 10 tail:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm rebuild:*)",
+      "Bash(npx electron-rebuild:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(git config:*)",
+      "Bash(git remote add:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

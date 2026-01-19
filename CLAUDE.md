@@ -10,12 +10,25 @@
 
 ---
 
+## ⚡ EFFICIENCY & TOKEN MANAGEMENT
+
+**CRITICAL:** Follow these rules for all development to minimize API costs:
+
+- **Concision Rule:** Prioritize code over prose. Provide direct solutions without repeating the prompt or explaining well-known patterns.
+- **Incremental Updates:** When modifying files, only provide the changed code blocks or use line-specific diffs to avoid re-reading/re-writing massive files.
+- **Minimal Context:** Only request or read files strictly necessary for the immediate sub-task.
+- **Plan Mode First:** For complex tasks, always output a brief 3-5 bullet point plan before writing code. Wait for 'Go' to avoid wasted generations.
+- **Lazy Imports:** Do not add new dependencies unless they significantly reduce local development time.
+
+---
+
 ## 🎯 PROJECT MISSION
 
 Build a professional, scalable League of Legends desktop analytics application featuring:
-- **Free Tier:** Advanced stat tracking with proprietary GAPP Score algorithm
-- **Premium Tier ($4.99/mo):** AI-powered draft analysis and real-time macro coaching via Gemini API
-- **Admin Dashboard:** Owner-only analytics panel for user management and cost monitoring
+- **Free Tier:** Basic GAPP Score algorithm and summoner profile stats (local only)
+- **Pro Tier (Pay-as-you-go):** Advanced AI-powered match analysis (one deep AI score per match) with token-based credit system
+- **Admin Dashboard:** Owner-only analytics panel for user management and API cost monitoring
+- **Token System:** Users can top-up credits or switch to their own API tokens when subscription limit is reached
 
 ---
 
@@ -178,26 +191,61 @@ CREATE TABLE gemini_usage_logs (
 ### Local SQLite (Offline Cache)
 
 ```sql
--- Mirror of Supabase data for offline access
+-- User session
+CREATE TABLE local_user (
+  id INTEGER PRIMARY KEY CHECK (id = 1), -- Single row
+  user_id TEXT,
+  email TEXT,
+  subscription_tier TEXT DEFAULT 'free',
+  api_tokens_remaining INTEGER DEFAULT 0,
+  last_synced INTEGER
+);
+
+-- Summoner data
 CREATE TABLE local_summoner (
   puuid TEXT PRIMARY KEY,
   summoner_name TEXT,
   tag_line TEXT,
   region TEXT,
-  last_synced INTEGER -- Unix timestamp
+  summoner_level INTEGER,
+  profile_icon_id INTEGER,
+  last_synced INTEGER
 );
 
+-- Match cache
 CREATE TABLE local_matches (
   match_id TEXT PRIMARY KEY,
   match_data TEXT, -- JSON string
+  game_creation INTEGER,
   cached_at INTEGER
 );
 
+-- GAPP scores
 CREATE TABLE local_stats (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   match_id TEXT,
+  puuid TEXT,
+  champion_name TEXT,
+  kills INTEGER,
+  deaths INTEGER,
+  assists INTEGER,
+  cs INTEGER,
+  gold_earned INTEGER,
+  vision_score INTEGER,
   gapp_score REAL,
-  -- ... other stats
+  ai_deep_score REAL, -- Pro tier only
+  win INTEGER, -- Boolean: 0 or 1
+  cached_at INTEGER,
+  FOREIGN KEY (match_id) REFERENCES local_matches(match_id)
+);
+
+-- API usage tracking (for Command Center display)
+CREATE TABLE local_api_usage (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  request_type TEXT, -- 'riot' | 'gemini'
+  tokens_used INTEGER,
+  cost_usd REAL,
+  timestamp INTEGER
 );
 ```
 
@@ -778,6 +826,19 @@ Show me the commands to run.
 - **Paddle Integration:** https://developer.paddle.com/
 - **Shadcn UI:** https://ui.shadcn.com/
 - **Electron Builder:** https://www.electron.build/
+
+---
+
+Cost Optimization Rules
+Efficiency First: prioritize minimal file reads. Do not read the entire project unless explicitly asked.
+
+Concise Thinking: Keep "thought" blocks brief. Focus on the direct solution rather than exploring multiple architectural alternatives.
+
+Auto-Compact: Trigger conversation compaction as soon as context hits 50% to keep per-message costs low.
+
+Batching: If fixing multiple errors, group them into a single file-write operation instead of multiple separate turns.
+
+Always show somewhere that you are in reduced function mode if working on API key. 
 
 ---
 
