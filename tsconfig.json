@@ -31,7 +31,7 @@
     /* Path mapping */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
+      "@/*": ["src/renderer/*"],
       "@/components/*": ["src/renderer/components/*"],
       "@/lib/*": ["src/renderer/lib/*"],
       "@/hooks/*": ["src/renderer/hooks/*"],

@@ -19,7 +19,7 @@ export default defineConfig({
           build: {
             outDir: 'dist-electron/main',
             rollupOptions: {
-              external: ['electron', 'better-sqlite3', 'electron-store', 'electron-updater']
+              external: ['electron', 'electron-store', 'electron-updater']
             }
           }
         }
@@ -42,13 +42,13 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src/renderer'),
-      '@/components': path.resolve(__dirname, './src/renderer/components'),
-      '@/lib': path.resolve(__dirname, './src/renderer/lib'),
-      '@/hooks': path.resolve(__dirname, './src/renderer/hooks'),
-      '@/types': path.resolve(__dirname, './src/renderer/types'),
-      '@/pages': path.resolve(__dirname, './src/renderer/pages'),
-      '@/shared': path.resolve(__dirname, './src/shared')
+      '@': path.resolve(__dirname, 'src/renderer'),
+      '@/components': path.resolve(__dirname, 'src/renderer/components'),
+      '@/lib': path.resolve(__dirname, 'src/renderer/lib'),
+      '@/hooks': path.resolve(__dirname, 'src/renderer/hooks'),
+      '@/types': path.resolve(__dirname, 'src/renderer/types'),
+      '@/pages': path.resolve(__dirname, 'src/renderer/pages'),
+      '$shared': path.resolve(__dirname, 'src/shared')
     }
   },
   build: {

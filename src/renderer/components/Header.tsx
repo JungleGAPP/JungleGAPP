@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Brain, RefreshCw } from 'lucide-react';
 import { SummonerProfile } from '@/types/match';
-import { getProfileIconImage } from '@/shared/constants';
+import { getProfileIconImage } from '$shared/constants';
 
 interface HeaderProps {
   profile: SummonerProfile;

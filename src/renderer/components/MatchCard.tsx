@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Match, MatchParticipant } from '@/types/match';
-import { getChampionImage, getItemImage } from '@/shared/constants';
+import { getChampionImage, getItemImage } from '$shared/constants';
 
 interface MatchCardProps {
   match: Match;

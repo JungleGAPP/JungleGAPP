@@ -2,7 +2,7 @@ import { Card } from '@/components/ui/card';
 import { SummonerProfile, ChampionStats, RoleStats, PerformanceData } from '@/types/match';
 import { Trophy, TrendingUp } from 'lucide-react';
 import { LineChart, Line, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-import { getRankedCrestImage, getChampionImage, getProfileIconImage } from '@/shared/constants';
+import { getRankedCrestImage, getChampionImage, getProfileIconImage } from '$shared/constants';
 
 interface SummonerSidebarProps {
   profile: SummonerProfile;
